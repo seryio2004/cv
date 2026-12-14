@@ -54,4 +54,4 @@ Tras publicar, comprueba el sitemap de SRM Labs en Search Console y filtra por l
 
 ### Despliegue automático
 
-[GitHub Actions](.github/workflows/deploy.yml) comprueba cada push a `main` y publica el Worker en el entorno `production` si pasan las pruebas. También se puede ejecutar manualmente desde Actions. Configura `CLOUDFLARE_API_TOKEN` como secreto del repositorio o de ese entorno. Si Wrangler necesita identificar la cuenta, admite `CLOUDFLARE_ACCOUNT_ID` como secreto o variable. La contraseña de agenda se mantiene en el Worker.
+[GitHub Actions](.github/workflows/deploy.yml) comprueba cada push a `main` y publica el Worker en el entorno `production` si pasan las pruebas. También se puede ejecutar manualmente desde Actions. Configura `SRM_TOKEN` como secreto del repositorio o de ese entorno. Si Wrangler necesita identificar la cuenta, admite `CLOUDFLARE_ACCOUNT_ID` como secreto o variable. La contraseña de agenda se mantiene en el Worker.
