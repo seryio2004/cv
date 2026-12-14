@@ -24,7 +24,7 @@ jobs:
       - name: Compilar y comprobar enlaces, SEO y agenda
         run: |
           node build.mjs
-          node --test seo.test.mjs worker/schedule.test.mjs
+          node --test seo.test.mjs worker/schedule.test.mjs worker/metrics.test.mjs
           diff -u sitemap.xml dist/sitemap.xml
       - name: Comprobar el Worker
         run: npx --yes wrangler@4.170.0 deploy --dry-run
@@ -40,7 +40,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node build.mjs
+      - name: Compilar sitio
+        env:
+          CF_WEB_ANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
+        run: node build.mjs
       - name: Publicar en Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.SRM_TOKEN }}

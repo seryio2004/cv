@@ -24,6 +24,10 @@
       {
         "name": "BOOKINGS",
         "class_name": "Bookings"
+      },
+      {
+        "name": "METRICS",
+        "class_name": "Metrics"
       }
     ]
   },
@@ -33,6 +37,15 @@
       "new_sqlite_classes": [
         "Bookings"
       ]
+    },
+    {
+      "tag": "metrics-v1",
+      "new_sqlite_classes": [
+        "Metrics"
+      ]
     }
-  ]
+  ],
+  "vars": {
+    "STATS_KEY_SHA256": "83ec9e23a5a5b321190dc9056daf6257c1bc4ec2cbf635e7589606c5fc34e3cc"
+  }
 }

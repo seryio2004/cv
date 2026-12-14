@@ -1,4 +1,8 @@
 import { days, quarter } from "./schedule.mjs";
+import { createMetricsHandler } from "./metrics.mjs";
+export { Metrics } from "./metrics-store.mjs";
+
+const handleMetrics = createMetricsHandler();
 const headers = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex",
@@ -19,6 +23,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (url.pathname === "/api/v" || url.pathname === "/api/s") {
+      return handleMetrics(request, env);
+    }
     if (!env.ADMIN_HASH) return fail("Agenda aún no disponible.", 503);
     if (
       request.method === "POST" &&

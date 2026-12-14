@@ -23,6 +23,7 @@ const files = [
   "cv/print.js",
   "assets/booking.js",
   "assets/calendar.js",
+  "assets/metrics.js",
   "agenda/index.html",
   "agenda/agenda.js",
   "cv/sergio-rodriguez.pdf",
@@ -71,18 +72,45 @@ for (const item of existing) {
     throw new Error("Archivo inesperado en dist: " + name);
   }
 }
+const cfToken = process.env.CF_WEB_ANALYTICS_TOKEN?.trim() ?? "";
+if (cfToken && !/^[a-f0-9]{32}$/.test(cfToken)) {
+  throw new Error("CF_WEB_ANALYTICS_TOKEN no tiene 32 caracteres hexadecimales");
+}
+const analyticsTags = [
+  '    <script defer src="/assets/metrics.js"></script>',
+  cfToken
+    ? `    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfToken}"}'></script>`
+    : "",
+]
+  .filter(Boolean)
+  .join("\n");
+const injectAnalytics = (html) =>
+  html.replace("</body>", analyticsTags + "\n  </body>");
+const publicHtml = new Set([
+  "index.html",
+  "cv/index.html",
+  ...services.map((s) => s.slug + "/index.html"),
+]);
 for (const file of files) {
   await mkdir(dirname("dist/" + file), { recursive: true });
-  if (generated.has(file)) await writeFile("dist/" + file, generated.get(file));
-  else if (file === "index.html") {
+  if (generated.has(file)) {
+    const content = generated.get(file);
+    await writeFile(
+      "dist/" + file,
+      publicHtml.has(file) ? injectAnalytics(content) : content,
+    );
+  } else if (file === "index.html") {
     const home = await readFile(file, "utf8");
     for (const service of services)
       if (!home.includes('href="/' + service.slug + '/"'))
         throw Error("Falta enlace a " + service.slug);
     await writeFile(
       "dist/" + file,
-      home.replace("</head>", schema() + "\n  </head>"),
+      injectAnalytics(home.replace("</head>", schema() + "\n  </head>")),
     );
+  } else if (file === "cv/index.html") {
+    const cv = await readFile(file, "utf8");
+    await writeFile("dist/" + file, injectAnalytics(cv));
   } else await copyFile(file, "dist/" + file);
 }
 for (const file of [
