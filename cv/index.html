@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV de Sergio Rodríguez Martínez. Estudiante de Ingeniería Informática orientado a sistemas embebidos, Linux y DevOps.">
+  <meta name="theme-color" content="#131414">
+  <title>Sergio Rodríguez Martínez | Sistemas embebidos y DevOps</title>
+  <style>
+    :root { color-scheme: light; --ink: #18282f; --muted: #4c6069; --accent: #204bfb; --line: #d5e0e1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf1f2; color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.44; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration-color: #8babad; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #d38b21; outline-offset: 4px; }
+    .toolbar { width: 100%; margin: 25px 0 15px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 clamp(23px, 4vw, 55px); }
+    .toolbar p { margin: 0; color: var(--muted); font-size: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .button { border: 1px solid var(--accent); border-radius: 5px; background: var(--accent); color: white; padding: 9px 13px; font: 600 12px Arial, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .button:hover { background: #10494d; color: white; }
+    .button.secondary { background: transparent; color: var(--accent); }
+    .sheet { width: 100%; min-height: 1123px; margin: 0 0 36px; background: white; padding: 44px clamp(23px, 4vw, 55px) 38px; box-shadow: 0 8px 36px #18282f12; border-top: 6px solid var(--accent); }
+    .identity { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+    .identity-text { min-width: 0; }
+    .portrait { width: 78px; height: 104px; object-fit: cover; border-radius: 5px; flex: 0 0 auto; }
+    header { padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 31px; line-height: 1.13; letter-spacing: -1.1px; font-weight: 700; }
+    .role { margin: 9px 0 11px; color: var(--accent); font-size: 15px; font-weight: 600; }
+    .contact { display: flex; flex-wrap: wrap; gap: 3px 18px; font-style: normal; font-size: 11.5px; color: var(--muted); }
+    section { margin-top: 16px; }
+    h2 { display: flex; align-items: center; gap: 13px; margin: 0 0 8px; color: var(--accent); font-size: 10.5px; line-height: 1.4; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    h2::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    p { margin: 0; }
+    strong { font-weight: 700; }
+    .skills { margin: 0; }
+    .skills > div { margin: 0 0 4px; }
+    dt, dd { display: inline; margin: 0; }
+    dt { font-weight: 700; }
+    article { margin-top: 12px; break-inside: avoid; }
+    article:first-of-type { margin-top: 0; }
+    h3 { margin: 0; font-size: 13px; line-height: 1.4; }
+    .meta { margin: 2px 0 4px; font-size: 11px; color: var(--muted); }
+    ul { margin: 4px 0 0; padding-left: 16px; }
+    li { padding-left: 2px; margin-bottom: 3px; }
+    li::marker { color: var(--accent); }
+    .education { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    .date { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .courses { margin-top: 7px; font-size: 11.5px; }
+    .courses li { margin-bottom: 2px; }
+    .additional { font-size: 11.5px; }
+    @media (max-width: 650px) {
+      body { font-size: 13px; }
+      .toolbar { margin: 16px 0; padding: 0 23px; align-items: flex-start; flex-direction: column; gap: 10px; }
+      .sheet { padding: 29px 23px; margin: 0; min-height: 0; box-shadow: none; }
+      h1 { font-size: 25px; }
+      .identity { gap: 14px; align-items: flex-start; }
+      .portrait { width: 64px; height: 86px; }
+      .role { font-size: 14px; }
+      .contact { gap: 5px 16px; overflow-wrap: anywhere; }
+      .education { flex-direction: column; gap: 2px; }
+    }
+    @page { size: A4; margin: 10mm 13mm; }
+    @media print {
+      body { background: white; font-size: 9pt; line-height: 1.24; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .toolbar { display: none; }
+      .sheet { max-width: none; min-height: 0; border-top: 4px solid var(--accent); box-shadow: none; margin: 0; padding: 14px 0 0; }
+      header { padding-bottom: 10px; }
+      h1 { font-size: 24pt; }
+      .identity { margin-bottom: 8px; }
+      .portrait { width: 60px; height: 80px; }
+      .role { font-size: 11pt; margin: 7px 0 9px; }
+      .eyebrow { font-size: 7pt; margin-bottom: 6px; }
+      .contact { font-size: 8.3pt; }
+      section { margin-top: 8px; }
+      h2 { font-size: 8pt; margin-bottom: 6px; letter-spacing: .6px; }
+      h3 { font-size: 10pt; }
+      .meta { font-size: 8pt; }
+      article { margin-top: 8px; }
+      li { margin-bottom: 2px; }
+      .courses, .additional, .date { font-size: 8.3pt; }
+      a { text-decoration: none; }
+      h2, h3 { break-after: avoid; }
+      .education { display: flex; flex-direction: row; }
+    }
+    @media screen {
+      :root {color-scheme: dark; --ink:#f4efe6; --muted:#bbbcb5; --accent:#ffca71; --line:#393939}
+      body,.sheet {background:#131414}
+      .sheet,.toolbar {max-width:980px;margin:0 auto}
+      .toolbar {padding-block:24px}
+      .sheet {border-top:1px solid var(--line);font-size:15px;box-shadow:none}
+      .button {color:#131414}
+      .button:hover {background:#ffe0a6;color:#131414}
+      h3 {font-size:17px}
+      section {margin-top:30px}
+      .contact,.meta,.courses,.additional,.date {font-size:14px}
+      .contact {overflow-wrap:anywhere}
+    }
+  </style>
+  <script src="print.js" defer></script>
+  <link rel="canonical" href="https://srm.continuousdisintegration.com/cv/">
+</head>
+<body>
+  <nav class="toolbar" aria-label="Opciones del currículum">
+    <p><a href="../index.html">Portfolio</a></p>
+    <div class="actions">
+      <a class="button secondary" href="sergio-rodriguez.pdf" download>Descargar PDF</a>
+      <button class="button" type="button" id="print-cv">Imprimir / Guardar PDF</button>
+    </div>
+  </nav>
+
+  <main class="sheet" aria-label="Currículum de Sergio Rodríguez Martínez">
+    <header>
+      <div class="identity">
+        <div class="identity-text">
+      <p class="eyebrow">Estudiante de Ingeniería Informática</p>
+      <h1>Sergio Rodríguez Martínez</h1>
+      <p class="role">Sistemas embebidos / Embedded Linux · DevOps</p>
+        </div>
+        <img class="portrait" src="data:image/jpeg;base64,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" alt="Fotografía de Sergio Rodríguez Martínez" width="78" height="104">
+      </div>
+      <address class="contact">
+        <span>Tomiño, España</span>
+        <a href="tel:+34644936402">+34 644 936 402</a>
+        <a href="mailto:srm.labs@proton.me">srm.labs@proton.me</a>
+        <a href="https://github.com/seryio2004">github.com/seryio2004</a>
+        <a href="https://www.linkedin.com/in/sergio-rodr%C3%ADguez-mart%C3%ADnez-08193b3a1/">LinkedIn</a>
+      </address>
+    </header>
+
+    <section aria-labelledby="perfil">
+      <h2 id="perfil">Perfil profesional</h2>
+      <p>Estudiante de Ingeniería Informática con <strong>experiencia de prácticas en DevOps en Kreios Space</strong>, en el sector aeroespacial: automatización CI/CD, aplicaciones internas y administración Linux. Desarrollo proyectos de <strong>sistemas embebidos en C/C++</strong> con Raspberry Pi y Arduino. Orientado a oportunidades junior en sistemas embebidos y DevOps.</p>
+    </section>
+
+    <section aria-labelledby="competencias">
+      <h2 id="competencias">Competencias técnicas</h2>
+      <dl class="skills">
+        <div><dt>Embebidos y bajo nivel: </dt><dd>C, C++, Raspberry Pi, Arduino, GPIO, ADC, comunicación serie USB, gestión de memoria, interrupciones; nociones de Assembly y FreeRTOS.</dd></div>
+        <div><dt>Sistemas y DevOps: </dt><dd>Linux / Ubuntu, Bash, SSH, Git, Forgejo Actions, GitHub Actions, CI/CD, Docker, Docker Compose, runners, TLS y repositorios privados.</dd></div>
+        <div><dt>Desarrollo y pruebas: </dt><dd>Python, FastAPI, Streamlit, Uvicorn, Make, GCC, pruebas unitarias y de integración, análisis estático MISRA, ALSA y DSP.</dd></div>
+        <div><dt>Otros conocimientos: </dt><dd>Java, JavaScript, TypeScript, React, Next.js, MySQL, VirtualBox y Proteus.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="experiencia">
+      <h2 id="experiencia">Experiencia profesional</h2>
+      <article>
+        <h3>Kreios Space · DevOps / CI/CD (prácticas)</h3>
+        <p class="meta">Sector aeroespacial · Forgejo Actions, Docker, Python, Linux</p>
+        <ul>
+          <li>Implementación y optimización de <strong>CI/CD con Forgejo Actions</strong>: runners y contenedores para automatizar pruebas, compilaciones, análisis de código y generación de documentación.</li>
+          <li>Creación de <strong>imágenes Docker personalizadas</strong>, gestión de dependencias y cachés, y resolución de incidencias de compatibilidad y ejecución.</li>
+          <li>Herramientas internas con <strong>Python, FastAPI, Streamlit y Uvicorn</strong>: informes MISRA, resultados de pruebas, acceso centralizado a aplicaciones y distribución de documentación y versiones; sincronización con Forgejo.</li>
+          <li>Despliegue y administración de servicios en <strong>Linux con Docker Compose y SSH</strong>: redes, puertos, volúmenes persistentes, permisos, certificados TLS, autenticación con repositorios privados y diagnóstico de incidencias.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="proyectos">
+      <h2 id="proyectos">Proyectos técnicos</h2>
+
+      <article>
+        <h3>Sampler y secuenciador musical · Raspberry Pi + Arduino</h3>
+        <p class="meta">Proyecto personal en desarrollo · C / C++, Linux, ALSA, GPIO, Python, Make</p>
+        <ul>
+          <li>Motor de audio en <strong>C con 32 voces y secuenciador de 64 pasos</strong> en Tribe64; efectos DSP, GPIO, controles Arduino por serie, LCD y matriz LED. Pruebas con periféricos simulados y arranque por SSH.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Continuous Disintegration · Blog técnico y documentación</h3>
+        <p class="meta"><a href="https://github.com/seryio2004/blog">github.com/seryio2004/blog</a> · Markdown, Next.js, GitHub Actions</p>
+        <ul>
+          <li>Redacción de <strong>guías técnicas y documentación de proyectos personales</strong> en Markdown; despliegue automatizado con GitHub Actions en GitHub Pages y Cloudflare Workers.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>TV Reomote · Control remoto de un equipo Linux</h3>
+        <p class="meta"><a href="https://github.com/seryio2004/tv-reomote">github.com/seryio2004/tv-reomote</a> · Python, FastAPI, Docker Compose, Bash</p>
+        <ul>
+          <li>Mando web para Ubuntu con <strong>FastAPI y Docker</strong>, control de Chrome por CDP y sockets Unix; scripts de instalación y diagnóstico, servicio systemd y arranque automático del navegador.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="formacion">
+      <h2 id="formacion">Formación académica y complementaria</h2>
+      <div class="education">
+        <h3>Grado en Ingeniería Informática</h3>
+        <span class="date">2022 - 2027 (previsto)</span>
+      </div>
+      <p class="meta">Universidad de Vigo · Ourense · En curso</p>
+      <ul class="courses">
+        <li><strong>Fundamentos de programación en C</strong> · Cisco Networking Academy / C++ Institute · 2024</li>
+        <li><strong>Linux y línea de comandos</strong> · Cisco Networking Academy / NDG · 2024</li>
+        <li><strong>Git y GitHub</strong> · GitHub Skills · 2024</li>
+        <li><strong>Programación en C y arquitectura de computadores</strong> · freeCodeCamp · 2024</li>
+      </ul>
+    </section>
+
+    <section class="additional" aria-labelledby="idiomas">
+      <h2 id="idiomas">Idiomas y disponibilidad</h2>
+      <p><strong>Español y gallego:</strong> nativos · <strong>Inglés:</strong> intermedio.</p>
+      <p>Disponibilidad para viajar y movilidad geográfica · Carné de conducir.</p>
+    </section>
+  </main>
+</body>
+</html>

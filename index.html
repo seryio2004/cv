@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Automatización y software para pymes en Galicia | SRM Labs</title>
+    <meta
+      name="description"
+      content="Desarrollo CRM y herramientas a medida para pymes de Galicia. Automatizo WhatsApp, llamadas y pedidos. Trabajo desde Ourense. Reserva 15 minutos."
+    />
+    <meta name="theme-color" content="#131414" />
+    <link rel="canonical" href="https://srm.continuousdisintegration.com/" />
+    <meta
+      property="og:title"
+      content="Automatización y software para pymes en Galicia | SRM Labs"
+    />
+    <meta
+      property="og:description"
+      content="Revisamos un problema de tu negocio y decidimos qué cambiar primero. Reserva una llamada de 15 minutos con Sergio Rodríguez Martínez."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://srm.continuousdisintegration.com/"
+    />
+    <meta
+      property="og:image"
+      content="https://srm.continuousdisintegration.com/assets/srm-labs.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Símbolo de SRM Labs en ámbar sobre fondo oscuro"
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="knot.js" defer></script>
+    <script src="assets/booking.js" type="module"></script>
+  </head>
+  <body id="inicio">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <rect
+          x="1"
+          y="1"
+          width="22"
+          height="22"
+          rx="3"
+          fill="currentColor"
+          stroke="none"
+        />
+        <path
+          stroke="#131414"
+          stroke-width="3"
+          d="M6.5 10v9M11.5 10v9m0-5q.7-3.1 3.7-3.1 2.8 0 2.8 3.1v5"
+        />
+        <circle cx="6.5" cy="6.4" r="1.7" stroke="none" fill="#131414" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#inicio"
+        ><img src="assets/mark.svg" alt="" width="38" height="38" />SRM Labs</a
+      >
+      <nav aria-label="Principal">
+        <a href="#servicios">Empresas</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="intro">
+          <h1>Más tiempo para<br />tus clientes</h1>
+          <p>
+            Soy Sergio Rodríguez Martínez. Desde Ourense ayudo a pymes de
+            Galicia a gestionar citas, pedidos y presupuestos. Desarrollo CRM y
+            herramientas a medida y automatizo tareas de WhatsApp y telefonía.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#consulta">Reservar 15 minutos</a>
+            <a
+              href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Quiero%20consultarte%20un%20proyecto."
+              >Hablar por WhatsApp</a
+            >
+          </div>
+        </div>
+        <figure>
+          <canvas
+            width="1056"
+            height="900"
+            aria-label="Nudo de trébol en ASCII 3D"
+          ></canvas>
+          <noscript
+            ><style>
+              canvas {
+                display: none;
+              }</style
+            ><img src="assets/nudo.webp" alt="Nudo de trébol en ASCII 3D"
+          /></noscript>
+          <button id="motion" hidden aria-label="Pausar animación">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <path />
+            </svg>
+          </button>
+        </figure>
+      </div>
+      <section id="servicios" class="split">
+        <div class="service-intro">
+          <h2>Servicios para pymes</h2>
+          <p>
+            Empezamos con un caso real de tu negocio. Seguimos el recorrido de
+            una consulta, un pedido o un presupuesto hasta ver dónde se atasca.
+          </p>
+          <p>
+            A veces basta con cambiar quién responde o cuándo se hace el
+            seguimiento. Si conviene automatizar, te propongo el coste y una
+            forma de medir si compensa.
+          </p>
+          <a href="#consulta">Consultar mi caso</a>
+        </div>
+        <div class="catalog">
+          <details open>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path d="M5 5h22v16H14l-7 6v-6H5z M10 13l4 4 8-8" /></svg
+              >Reducir los huecos en la agenda
+            </summary>
+            <div class="service-info">
+              <p>
+                Reviso cuándo se caen las citas y cuánto tardas en cubrir una
+                baja. Podemos ajustar la antelación de los avisos, facilitar los
+                cambios por WhatsApp y ofrecer el hueco a quienes están en lista
+                de espera.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Citas sin asistencia y horas
+                recuperadas tras una cancelación.
+              </p>
+              <div class="inquiry">
+                <a href="/automatizacion-whatsapp/"
+                  >Automatización de WhatsApp</a
+                >
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Me%20interesa%20conectar%20WhatsApp%20con%20la%20agenda%20o%20los%20pedidos%20de%20mi%20negocio.%20%C2%BFPodemos%20hablar%3F"
+                  >WhatsApp</a
+                ><a
+                  href="mailto:srm.labs@proton.me?subject=WhatsApp%20y%20reservas&amp;body=Hola%2C%20Sergio.%0A%0AQuiero%20automatizar%20"
+                  >Correo</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M5 5h6l3 7-4 3q2 5 7 7l3-4 7 3v6C15 29 3 17 5 5Z M19 5h8v8 M27 5l-8 8"
+                />
+              </svg>
+              Devolver las llamadas perdidas
+            </summary>
+            <div class="service-info">
+              <p>
+                Reviso si tu centralita puede registrar una llamada sin atender
+                en el CRM. El equipo ve quién va a devolverla y si ya se
+                resolvió la consulta.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Tiempo de respuesta y llamadas que
+                siguen pendientes al cerrar.
+              </p>
+              <div class="inquiry">
+                <a href="/automatizacion-llamadas/"
+                  >Automatización de llamadas</a
+                >
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Quiero%20gestionar%20las%20llamadas%20perdidas."
+                  >WhatsApp</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M14 4a10 10 0 1 0 .01 20A10 10 0 0 0 14 4 M21 21l7 7 M10 14h8 M14 10v8"
+                /></svg
+              >Conseguir más consultas desde Google
+            </summary>
+            <div class="service-info">
+              <p>
+                Compruebo qué encuentra alguien que busca tu servicio en la
+                zona. Reviso tu ficha de Google, el SEO local y el camino desde
+                la web hasta la llamada. Si hay visitas pero nadie contacta,
+                pruebo primero a simplificar ese paso.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Llamadas y solicitudes de
+                presupuesto que llegan desde la ficha y la web.
+              </p>
+              <div class="inquiry">
+                <a href="/diseno-web-seo-local/">Diseño web y SEO local</a>
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Me%20interesa%20mejorar%20mi%20web%20y%20la%20presencia%20de%20mi%20negocio%20en%20Google.%20%C2%BFPodemos%20hablar%3F"
+                  >WhatsApp</a
+                ><a
+                  href="mailto:srm.labs@proton.me?subject=Desarrollo%20web%20y%20SEO%20local&amp;body=Hola%2C%20Sergio.%0A%0AQuiero%20revisar%20mi%20web%20o%20mi%20presencia%20en%20Google.%20Mi%20negocio%20es%20"
+                  >Correo</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M4 5h24v22H4z M4 11h24 M12 11v16 M8 8h.1 M16 16h8 M16 21h5"
+                /></svg
+              >Recuperar presupuestos sin respuesta
+            </summary>
+            <div class="service-info">
+              <p>
+                Revisamos los últimos presupuestos enviados. Para cada uno
+                dejamos un responsable, una próxima acción y una fecha. Si se
+                pierden entre correos y chats, los reúno en un CRM que puedas
+                consultar de un vistazo.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Presupuestos pendientes de
+                seguimiento y cuántos acaban en venta.
+              </p>
+              <div class="inquiry">
+                <a href="/crm-a-medida/">CRM a medida</a>
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Me%20interesa%20crear%20un%20CRM%20para%20gestionar%20clientes%20y%20presupuestos.%20%C2%BFPodemos%20hablar%3F"
+                  >WhatsApp</a
+                ><a
+                  href="mailto:srm.labs@proton.me?subject=CRM%20y%20gesti%C3%B3n%20de%20clientes&amp;body=Hola%2C%20Sergio.%0A%0AQuiero%20organizar%20el%20seguimiento%20de%20clientes.%20Ahora%20lo%20gestiono%20con%20"
+                  >Correo</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M4 4h9v9H4z M19 4h9v9h-9z M4 19h9v9H4z M19 19h4v4h5 M19 27h3 M28 18v1 M27 28h1"
+                /></svg
+              >Evitar errores en pedidos para recoger
+            </summary>
+            <div class="service-info">
+              <p>
+                Reviso cómo pasa un pedido del cliente a cocina. Con una carta
+                QR actualizable, el cliente ve qué queda, elige las opciones y
+                envía a WhatsApp un pedido con cantidades y hora de recogida.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Pedidos que requieren otra llamada y
+                platos que hay que preparar de nuevo.
+              </p>
+              <div class="inquiry">
+                <a href="/pedidos-online-hosteleria/"
+                  >Carta QR y pedidos online</a
+                >
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Me%20interesa%20preparar%20una%20carta%20digital%20con%20pedidos%20para%20recoger.%20%C2%BFPodemos%20hablar%3F"
+                  >WhatsApp</a
+                ><a
+                  href="mailto:srm.labs@proton.me?subject=Cartas%20QR%20y%20pedidos&amp;body=Hola%2C%20Sergio.%0A%0AMe%20interesa%20una%20carta%20digital.%20En%20mi%20local%20"
+                  >Correo</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M7 3h12l6 6v20H7z M18 3v7h7 M12 15h8 M12 20h8 M12 25h4"
+                /></svg
+              >Dedicar menos horas al papeleo
+            </summary>
+            <div class="service-info">
+              <p>
+                Cronometramos lo que cuesta pasar un albarán a tu programa de
+                gestión. Localizo los datos que introduces dos veces y preparo
+                una importación desde PDF o foto para que solo tengas que
+                revisar las excepciones.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Minutos por documento y correcciones
+                antes de cerrar el mes.
+              </p>
+              <div class="inquiry">
+                <a href="/automatizacion-albaranes/"
+                  >Calcular el ahorro con albaranes</a
+                >
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Me%20interesa%20automatizar%20la%20gesti%C3%B3n%20de%20albaranes%20y%20presupuestos.%20%C2%BFPodemos%20hablar%3F"
+                  >WhatsApp</a
+                ><a
+                  href="mailto:srm.labs@proton.me?subject=Albaranes%20y%20presupuestos&amp;body=Hola%2C%20Sergio.%0A%0AQuiero%20automatizar%20una%20tarea%20administrativa.%20El%20proceso%20actual%20es%20"
+                  >Correo</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <path
+                  d="M16 3 29 10 16 17 3 10Z M3 16l13 7 13-7 M3 22l13 7 13-7"
+                /></svg
+              >Validar un producto antes de invertir
+            </summary>
+            <div class="service-info">
+              <p>
+                Si quieres lanzar un portal o una aplicación, probamos primero
+                la tarea que más dudas genera. Por ejemplo, dejar que un cliente
+                configure un pedido y obtenga un presupuesto con tus tarifas.
+                Con lo que observemos, decidimos qué merece la pena desarrollar.
+              </p>
+              <p class="example">
+                <strong>Qué medimos</strong>Cuántas personas terminan la tarea y
+                en qué punto necesitan ayuda.
+              </p>
+              <div class="inquiry">
+                <a href="/software-a-medida/"
+                  >Desarrollo de software a medida</a
+                >
+                <a href="#consulta">Reservar llamada</a>
+                <a
+                  href="https://wa.me/34644936402?text=Hola%2C%20Sergio.%20Me%20interesa%20desarrollar%20una%20aplicaci%C3%B3n%20a%20medida.%20%C2%BFPodemos%20hablar%3F"
+                  >WhatsApp</a
+                ><a
+                  href="mailto:srm.labs@proton.me?subject=Productos%20a%20medida&amp;body=Hola%2C%20Sergio.%0A%0ATengo%20una%20idea%20para%20una%20aplicaci%C3%B3n.%20La%20usar%C3%ADan%20"
+                  >Correo</a
+                >
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="consulta" class="split">
+        <div>
+          <h2>Reserva una llamada</h2>
+          <p>
+            En 15 minutos revisamos una tarea que te quite tiempo o una venta
+            que se haya quedado a medias. Te llamaré al número que indiques.
+          </p>
+          <p class="hours">
+            Lunes a viernes, de 16:00 a 20:00<br />Hora peninsular española
+          </p>
+        </div>
+        <div>
+          <form id="booking" hidden>
+            <fieldset id="dates">
+              <legend>Elige un día</legend>
+              <div class="date-row">
+                <button type="button" id="prev" aria-label="Días anteriores">
+                  ‹
+                </button>
+                <div id="days"></div>
+                <button type="button" id="next" aria-label="Días siguientes">
+                  ›
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend id="when">Horas disponibles</legend>
+              <div id="times"></div>
+            </fieldset>
+            <div id="customer" hidden>
+              <div class="fields">
+                <label
+                  >Nombre<input
+                    name="name"
+                    required
+                    autocomplete="given-name"
+                    maxlength="70"
+                /></label>
+                <label
+                  >Teléfono<input
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="+34 600000000"
+                    required
+                    maxlength="24"
+                /></label>
+              </div>
+              <input
+                class="trap"
+                tabindex="-1"
+                aria-hidden="true"
+                name="company"
+                autocomplete="off"
+              />
+              <p class="privacy">
+                Sergio Rodríguez Martínez usará tu nombre y teléfono para
+                gestionar esta llamada. La agenda se aloja en Cloudflare. Borro
+                los datos de la agenda al cancelar o al día siguiente de la
+                cita. Para acceder a tus datos, corregirlos o pedir su
+                eliminación, escribe a
+                <a href="mailto:srm.labs@proton.me">srm.labs@proton.me</a>.
+              </p>
+              <button class="primary" id="book" type="submit">
+                Confirmar llamada
+              </button>
+            </div>
+          </form>
+          <noscript
+            ><p>Para consultar horas en línea, activa JavaScript.</p></noscript
+          >
+          <p id="notice" role="status"></p>
+          <div id="receipt" hidden>
+            <h3 id="receipt-title" tabindex="-1"></h3>
+            <p id="receipt-time"></p>
+            <div class="actions">
+              <a id="calendar">Añadir al calendario</a
+              ><button type="button" id="save-link">
+                Copiar enlace de cancelación
+              </button>
+            </div>
+            <button type="button" id="cancel">Cancelar llamada</button>
+          </div>
+          <p class="alternative">
+            También puedes
+            <a href="https://wa.me/34644936402">escribirme por WhatsApp</a> o
+            llamar al <a href="tel:+34644936402">+34 644 936 402</a>.
+          </p>
+        </div>
+      </section>
+      <section id="proyectos">
+        <h2>Proyectos propios</h2>
+        <div class="features">
+          <article>
+            <a href="https://bassdojo.app/">
+              <div class="cover bass">
+                <img
+                  src="assets/mastil.webp"
+                  alt="Mástil de bajo interactivo"
+                /><img
+                  src="assets/audio.webp"
+                  alt="Transcripción de música en Bassdojo"
+                />
+              </div>
+              <h3>Bassdojo</h3></a
+            >
+            <p>
+              Editor de tablatura y partitura para bajo. Sincroniza los compases
+              con la pista de audio y exporta la transcripción a MusicXML. El
+              reproductor web permite repetir fragmentos y cambiar la velocidad
+              sin alterar la afinación.
+            </p>
+            <small>React Native, Expo y TypeScript</small>
+          </article>
+          <article>
+            <a
+              href="https://continuousdisintegration.com/posts/sampler-raspberry-pi/"
+            >
+              <div class="cover">
+                <img
+                  src="assets/sampler-3d.webp"
+                  alt="Render 3D del sampler con nueve teclas, pantalla LCD y secuenciador LED"
+                />
+              </div>
+              <h3>Sampler de sobremesa</h3></a
+            >
+            <p>
+              Motor de audio de 32 voces en C con salida ALSA a 44,1 kHz. La
+              Raspberry Pi mezcla las muestras y ejecuta el secuenciador de 16
+              pasos. El Arduino envía los eventos de los controles por USB
+              serie.
+            </p>
+            <small>C, ALSA, Raspberry Pi y Arduino</small>
+          </article>
+        </div>
+        <div class="work">
+          <a href="https://github.com/seryio2004/SlalomTrainer"
+            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+              <g transform="translate(22 17) skewY(-9)">
+                <rect x="5" y="6" width="72" height="55" rx="6" class="shade" />
+                <rect width="72" height="55" rx="6" />
+                <path d="M0 15H72M15 -4V7M56 -4V7" stroke-width="3" />
+                <path
+                  class="muted"
+                  d="M10 26h8m7 0h8m7 0h8m7 0h7M10 36h8m7 0h8M10 46h8m7 0h8"
+                />
+              </g>
+              <g class="lift">
+                <circle cx="87" cy="58" r="15" class="solid" />
+                <path
+                  d="m80 58 5 5 9-11"
+                  fill="none"
+                  stroke="#262119"
+                  stroke-width="3"
+                />
+              </g>
+            </svg>
+            <div>
+              <h3>TeiTraining</h3>
+              <small>FastAPI · React · PostgreSQL</small>
+            </div>
+            <p>
+              Planificación de entrenamientos por grupo y deportista. La API
+              elimina asignaciones duplicadas y pide una nueva confirmación si
+              cambia la lista de destinatarios.
+            </p></a
+          >
+          <a href="https://github.com/seryio2004/trimcart"
+            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+              <path class="muted" d="M14 37h15m-21 9h17m-11 9h13" />
+              <g class="slide">
+                <path d="M24 13H34L46 58H94L105 25H38" class="shade" />
+                <path
+                  d="M42 42h57M55 25l5 33M88 25l-5 33M72 25v33"
+                  class="muted"
+                />
+                <path d="M46 58l-4 8h50" />
+                <circle cx="52" cy="73" r="4" class="solid" />
+                <circle cx="86" cy="73" r="4" class="solid" />
+                <g transform="rotate(-12 75 29)">
+                  <path d="M56 19 67 8H94V30H67Z" class="solid" />
+                  <circle cx="66" cy="19" r="2" stroke="none" />
+                  <path
+                    d="m77 24 9-10m-9 1v1m9 6v1"
+                    stroke="#302416"
+                    stroke-width="2.6"
+                  />
+                </g>
+              </g>
+            </svg>
+            <div>
+              <h3>TrimCart</h3>
+              <small>TypeScript · Chrome MV3 · MCP</small>
+            </div>
+            <p>
+              La extensión y el servidor MCP comparten un motor que minimiza el
+              coste de la cesta. Calcula en céntimos enteros y respeta
+              variantes, lotes y portes por vendedor.
+            </p></a
+          >
+          <a
+            href="https://continuousdisintegration.com/posts/servidor-domestico-t3code-kanvas-tailscale/"
+            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+              <g transform="translate(0 28)">
+                <g class="">
+                  <path d="M21 25 61 8 101 25V36L61 53 21 36Z" class="shade" />
+                  <path d="M21 25 61 8 101 25 61 42Z" />
+                  <path d="M61 42v11m-32-20 12 5" />
+                  <path
+                    stroke-width="3"
+                    d="m87 37 1-.4m5-2 1-.4"
+                    class="blink"
+                  />
+                </g>
+              </g>
+              <g transform="translate(0 14)">
+                <g class="">
+                  <path d="M21 25 61 8 101 25V36L61 53 21 36Z" class="shade" />
+                  <path d="M21 25 61 8 101 25 61 42Z" />
+                  <path d="M61 42v11m-32-20 12 5" />
+                  <path
+                    stroke-width="3"
+                    d="m87 37 1-.4m5-2 1-.4"
+                    class="blink"
+                  />
+                </g>
+              </g>
+              <g transform="translate(0 0)">
+                <g class="lift">
+                  <path d="M21 25 61 8 101 25V36L61 53 21 36Z" class="shade" />
+                  <path d="M21 25 61 8 101 25 61 42Z" />
+                  <path d="M61 42v11m-32-20 12 5" />
+                  <path
+                    stroke-width="3"
+                    d="m87 37 1-.4m5-2 1-.4"
+                    class="blink"
+                  />
+                </g>
+              </g>
+            </svg>
+            <div>
+              <h3>Servidor doméstico</h3>
+              <small>Ubuntu · Docker · Tailscale</small>
+            </div>
+            <p>
+              Servidor de desarrollo remoto con servicios en contenedores y
+              unidades de systemd. Prometheus recopila las métricas y Grafana
+              muestra el uso de recursos.
+            </p></a
+          >
+          <a href="https://elpejae.com/"
+            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+              <g transform="rotate(-23 60 73)">
+                <g class="fan-left">
+                  <rect
+                    x="36"
+                    y="16"
+                    width="42"
+                    height="60"
+                    rx="5"
+                    class="shade"
+                  />
+                  <path d="M44 24v4" />
+                </g>
+              </g>
+              <g transform="rotate(23 60 73)">
+                <g class="fan-right">
+                  <rect
+                    x="42"
+                    y="16"
+                    width="42"
+                    height="60"
+                    rx="5"
+                    class="shade"
+                  />
+                  <path d="M76 24v4" />
+                </g>
+              </g>
+              <rect x="39" y="12" width="42" height="60" rx="5" />
+              <path d="M60 28 70 42 60 56 50 42Z" class="solid" />
+              <path d="M46 19v4m28 38v4" />
+            </svg>
+            <div>
+              <h3>El Peaje</h3>
+              <small>Next.js · TypeScript · Cloudflare</small>
+            </div>
+            <p>
+              Juegos de cartas con la lógica de partida en el navegador. Tras la
+              exportación estática, un script genera el service worker que
+              precarga los recursos para jugar sin conexión.
+            </p></a
+          >
+        </div>
+        <details>
+          <summary>
+            <span>Ver más proyectos</span><span>Mostrar menos</span>
+          </summary>
+          <div class="work">
+            <a href="https://seryio2004.github.io/grooveTrain/"
+              ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+                <path d="M19 66h82M30 66 49 14h22l19 52Z" class="shade" />
+                <path d="M60 23v34m-5-27h10m-10 9h10m-10 9h10" class="muted" />
+                <g class="swing">
+                  <path d="M60 60 29 18" stroke-width="3" />
+                  <path d="m31 29 8-6 7 9-8 6Z" class="solid" />
+                </g>
+                <circle cx="60" cy="60" r="4" class="solid" />
+              </svg>
+              <div>
+                <h3>GrooveTrain</h3>
+                <small>JavaScript · AudioWorklet</small>
+              </div>
+              <p>
+                Detecta los ataques del instrumento desde el micrófono. Un
+                algoritmo de programación dinámica los empareja con el patrón
+                rítmico y mide el desfase de cada nota.
+              </p></a
+            >
+            <a href="https://github.com/seryio2004/tv-reomote"
+              ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+                <rect
+                  x="14"
+                  y="15"
+                  width="81"
+                  height="49"
+                  rx="5"
+                  class="shade"
+                />
+                <path d="M55 64v8m-14 0h28" />
+                <path d="m47 30 16 10-16 10Z" class="solid" />
+                <g class="lift">
+                  <rect x="79" y="30" width="25" height="47" rx="5" />
+                  <circle cx="91.5" cy="44" r="6" />
+                  <path d="M87 58h9m-9 7h9" />
+                </g>
+              </svg>
+              <div>
+                <h3>TV Reomote</h3>
+                <small>FastAPI · Docker · Linux</small>
+              </div>
+              <p>
+                Mando web para Ubuntu. Controla las pestañas de Chrome con el
+                protocolo DevTools y envía eventos de teclado y ratón a ydotoold
+                por un socket Unix.
+              </p></a
+            >
+            <a href="https://github.com/seryio2004/port-manager"
+              ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+                <path d="M60 30v13H24v13m36-13h36v13M60 43v13" />
+                <rect
+                  x="44"
+                  y="10"
+                  width="32"
+                  height="20"
+                  rx="4"
+                  class="shade"
+                />
+                <path d="M52 20h8m7 0h1" stroke-width="3" />
+                <rect x="12" y="56" width="24" height="16" rx="3" />
+                <path class="blink" d="M20 64h8" stroke-width="3" />
+                <rect x="48" y="56" width="24" height="16" rx="3" />
+                <path class="blink" d="M56 64h8" stroke-width="3" />
+                <rect x="84" y="56" width="24" height="16" rx="3" />
+                <path class="blink" d="M92 64h8" stroke-width="3" />
+              </svg>
+              <div>
+                <h3>Port Manager</h3>
+                <small>Python · FastAPI · Docker</small>
+              </div>
+              <p>
+                Un recolector cruza los puertos publicados por Docker con los
+                sockets TCP y UDP de Linux. El panel lee el inventario JSON sin
+                acceder al socket de Docker.
+              </p></a
+            >
+            <a href="https://github.com/seryio2004/volumeleveler"
+              ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+                <path
+                  class="muted"
+                  stroke-dasharray="3 5"
+                  d="M10 19h100M10 69h100"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0s"
+                  stroke-width="4"
+                  d="M16 40v8"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.13s"
+                  stroke-width="4"
+                  d="M24 36v16"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.26s"
+                  stroke-width="4"
+                  d="M32 28v32"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.39s"
+                  stroke-width="4"
+                  d="M40 20v48"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.52s"
+                  stroke-width="4"
+                  d="M48 33v22"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.65s"
+                  stroke-width="4"
+                  d="M56 38v12"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.78s"
+                  stroke-width="4"
+                  d="M64 30v28"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -0.91s"
+                  stroke-width="4"
+                  d="M72 24v40"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -1.04s"
+                  stroke-width="4"
+                  d="M80 31v26"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -1.17s"
+                  stroke-width="4"
+                  d="M88 37v14"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -1.3s"
+                  stroke-width="4"
+                  d="M96 34v20"
+                />
+                <path
+                  class="meter"
+                  style="animation-delay: -1.43s"
+                  stroke-width="4"
+                  d="M104 41v6"
+                />
+              </svg>
+              <div>
+                <h3>Dynamic Audio</h3>
+                <small>Web Audio · Chrome MV3</small>
+              </div>
+              <p>
+                Procesa el audio de una pestaña con tabCapture. Aplica
+                compresión 8:1 desde −28 dB y una segunda etapa 20:1 para
+                limitar los picos por encima de −3 dB.
+              </p></a
+            >
+          </div>
+        </details>
+      </section>
+      <section id="perfil" class="split">
+        <h2>Perfil</h2>
+        <div>
+          <p>
+            Soy Sergio Rodríguez Martínez. Estudio Ingeniería Informática en la
+            Universidad de Vigo, en el campus de Ourense. En mis prácticas de
+            DevOps en
+            <strong>Kreios Space</strong> automaticé compilaciones y pruebas con
+            Forgejo Actions y Docker. También desarrollé herramientas en Python
+            para consultar informes de análisis de código.
+          </p>
+          <p>
+            En
+            <a href="https://continuousdisintegration.com/"
+              >Continuous Disintegration</a
+            >
+            escribo en español e inglés sobre los proyectos que hago en casa,
+            desde el montaje del sampler hasta la configuración de mi servidor.
+          </p>
+          <div class="links">
+            <a href="cv/index.html">Ver CV</a
+            ><a href="cv/sergio-rodriguez.pdf" download>Descargar PDF</a
+            ><a href="https://continuousdisintegration.com/">Blog técnico</a>
+          </div>
+        </div>
+      </section>
+      <section id="contacto" class="split">
+        <h2>Contacto</h2>
+        <div>
+          <p>
+            Cuéntame a qué se dedica tu negocio, qué tarea quieres resolver y
+            qué herramientas usas ahora. Si ya tienes una web, incluye el
+            enlace.
+          </p>
+          <p>
+            Te enviaré una propuesta con el alcance, los plazos y el
+            presupuesto. Verás por separado el coste del desarrollo, el
+            mantenimiento y las suscripciones que necesites.
+          </p>
+          <address class="contact-methods">
+            <a class="primary" href="https://wa.me/34644936402"
+              >Escríbeme por WhatsApp</a
+            >
+            <a href="tel:+34644936402">+34 644 936 402</a>
+            <a href="mailto:srm.labs@proton.me">srm.labs@proton.me</a>
+          </address>
+          <div class="links">
+            <a
+              href="https://www.linkedin.com/in/sergio-rodr%C3%ADguez-mart%C3%ADnez-08193b3a1/"
+              ><svg aria-hidden="true"><use href="#linkedin" /></svg>LinkedIn</a
+            ><a href="https://github.com/seryio2004"
+              ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

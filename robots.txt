@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://srm.continuousdisintegration.com/sitemap.xml

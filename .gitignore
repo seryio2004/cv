@@ -1,0 +1,9 @@
+/dist/
+/.wrangler/
+.env
+.env.*
+.dev.vars*
+
+# Material local ajeno a la web pública
+/comercial/
+/marca/

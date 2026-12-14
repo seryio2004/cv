@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agenda privada · SRM Labs</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <script type="module" src="/agenda/agenda.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="/assets/mark.svg" width="38" height="38" alt="" />SRM Labs</a
+      ><button type="button" id="exit" hidden>Cerrar sesión</button>
+    </header>
+    <main id="admin">
+      <h1>Agenda de llamadas</h1>
+      <p>Hora peninsular española · Citas de 15 minutos</p>
+      <form id="login">
+        <label
+          >Contraseña<input
+            type="password"
+            id="pass"
+            autocomplete="current-password"
+            required /></label
+        ><button class="primary">Entrar</button>
+      </form>
+      <p id="status" role="status"></p>
+      <div id="private" hidden>
+        <div class="actions">
+          <button id="refresh">Actualizar</button
+          ><button id="notify" hidden>Activar avisos del navegador</button>
+        </div>
+        <p>
+          La agenda se actualiza cada minuto mientras esté abierta. Si cancelas
+          una cita, avisa al cliente por teléfono.
+        </p>
+        <div id="calls"></div>
+        <h2>Bloquear un hueco</h2>
+        <form id="block">
+          <label>Fecha<select id="day"></select></label
+          ><label>Hora<select id="hour"></select></label
+          ><button class="primary" id="block-btn">Bloquear</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
