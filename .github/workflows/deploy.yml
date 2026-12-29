@@ -58,4 +58,4 @@ jobs:
       - name: Verificar las páginas públicas
         run: |
           curl -fsS --retry 3 https://srm.continuousdisintegration.com/sitemap.xml | diff -u dist/sitemap.xml -
-          curl -fsS --retry 3 https://srm.continuousdisintegration.com/automatizacion-albaranes/ | grep 'id="ahorro"' > /dev/null
+          curl -fsS --retry 3 https://srm.continuousdisintegration.com/ | grep 'id="proyectos"' > /dev/null

@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { services, origin } from "./servicios.mjs";
+const origin = "https://srm.continuousdisintegration.com";
 
 const read = (file) =>
   readFile(new URL("./dist/" + file, import.meta.url), "utf8");
 
 test("El sitemap incluye solo las páginas públicas y todas son navegables", async () => {
-  const paths = ["/", "/cv/", ...services.map((s) => "/" + s.slug + "/")];
+  const paths = ["/", "/cv/"];
   const sitemap = await read("sitemap.xml");
   assert.deepEqual(
     [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]),
@@ -26,20 +26,21 @@ test("El sitemap incluye solo las páginas públicas y todas son navegables", as
     titles.add(html.match(/<title>([^<]+)<\/title>/)[1].trim());
     descriptions.add(html.match(/name="description"\s+content="([^"]+)"/)[1]);
     if (path === "/cv/") continue;
-    const graph = JSON.parse(
+    const person = JSON.parse(
       html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1],
-    )["@graph"];
-    assert.equal(
-      graph.find((node) => node["@type"] === "Organization").url,
-      origin + "/",
     );
-    if (path !== "/") {
-      assert.equal(
-        graph.find((node) => node["@type"] === "Service").url,
-        origin + path,
+    assert.equal(person["@type"], "Person");
+    assert.equal(person.url, origin + "/");
+    assert.doesNotMatch(html, /#consulta|#servicios|booking\.js/);
+    const tags = [...html.matchAll(/data-tags="([^"]+)"/g)].map((m) =>
+      m[1].split(" "),
+    );
+    assert.ok(tags.length >= 15);
+    for (const [, filter] of html.matchAll(/data-filter="([^"]+)"/g)) {
+      assert.ok(
+        tags.some((group) => group.includes(filter)),
+        filter,
       );
-      assert.ok(html.includes('href="/#consulta"'));
-      assert.ok(html.includes("https://wa.me/34644936402"));
     }
     for (const [, link] of html.matchAll(/<a\s+href="(\/[^"]*|#[^"]*)"/g)) {
       const dest = new URL(link, origin + path);

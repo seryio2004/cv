@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gestionar llamada · Sergio Rodríguez</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/assets/booking.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="/assets/mark.svg" alt="" width="38" height="38" />Sergio
+        Rodríguez</a
+      >
+    </header>
+    <main>
+      <section id="consulta" class="split">
+        <div>
+          <h2>Reserva una llamada</h2>
+          <p>La llamada dura 15 minutos. Te llamaré al número que indiques.</p>
+          <p class="hours">
+            Lunes a viernes, de 16:00 a 20:00<br />Hora peninsular española
+          </p>
+        </div>
+        <div>
+          <form id="booking" hidden>
+            <fieldset id="dates">
+              <legend>Elige un día</legend>
+              <div class="date-row">
+                <button type="button" id="prev" aria-label="Días anteriores">
+                  ‹
+                </button>
+                <div id="days"></div>
+                <button type="button" id="next" aria-label="Días siguientes">
+                  ›
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend id="when">Horas disponibles</legend>
+              <div id="times"></div>
+            </fieldset>
+            <div id="customer" hidden>
+              <div class="fields">
+                <label
+                  >Nombre<input
+                    name="name"
+                    required
+                    autocomplete="given-name"
+                    maxlength="70"
+                /></label>
+                <label
+                  >Teléfono<input
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="+34 600000000"
+                    required
+                    maxlength="24"
+                /></label>
+              </div>
+              <input
+                class="trap"
+                tabindex="-1"
+                aria-hidden="true"
+                name="company"
+                autocomplete="off"
+              />
+              <p class="privacy">
+                Sergio Rodríguez Martínez usará tu nombre y teléfono para
+                gestionar esta llamada. La agenda se aloja en Cloudflare. Borro
+                los datos de la agenda al cancelar o al día siguiente de la
+                cita. Para acceder a tus datos, corregirlos o pedir su
+                eliminación, escribe a
+                <a href="mailto:srm.labs@proton.me">srm.labs@proton.me</a>.
+              </p>
+              <button class="primary" id="book" type="submit">
+                Confirmar llamada
+              </button>
+            </div>
+          </form>
+          <noscript
+            ><p>Para consultar horas en línea, activa JavaScript.</p></noscript
+          >
+          <p id="notice" role="status"></p>
+          <div id="receipt" hidden>
+            <h3 id="receipt-title" tabindex="-1"></h3>
+            <p id="receipt-time"></p>
+            <div class="actions">
+              <a id="calendar">Añadir al calendario</a
+              ><button type="button" id="save-link">
+                Copiar enlace de cancelación
+              </button>
+            </div>
+            <button type="button" id="cancel">Cancelar llamada</button>
+          </div>
+          <p class="alternative">
+            También puedes
+            <a href="https://wa.me/34644936402">escribirme por WhatsApp</a> o
+            llamar al <a href="tel:+34644936402">+34 644 936 402</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-import { services, origin, render, schema } from "./servicios.mjs";
+const origin = "https://srm.continuousdisintegration.com";
 import {
   writeFile,
   mkdir,
@@ -17,7 +17,9 @@ const files = [
   "style.css",
   "knot.js",
   "robots.txt",
-  "assets/ahorro.js",
+  "assets/portfolio.js",
+  "assets/gantry.png",
+  "reserva/index.html",
   "_headers",
   "cv/index.html",
   "cv/print.js",
@@ -37,14 +39,8 @@ const files = [
   "assets/sampler-3d.webp",
   "assets/srm-labs.png",
 ];
-const generated = new Map(
-  services.map((service) => [service.slug + "/index.html", render(service)]),
-);
-const urls = [
-  "/",
-  "/cv/",
-  ...services.map((service) => "/" + service.slug + "/"),
-];
+const generated = new Map();
+const urls = ["/", "/cv/"];
 generated.set(
   "sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -64,9 +60,7 @@ for (const item of existing) {
   if (
     item.isSymbolicLink() ||
     !(item.isDirectory()
-      ? ["assets", "cv", "agenda", ...services.map((s) => s.slug)].includes(
-          name,
-        )
+      ? ["assets", "cv", "agenda", "reserva"].includes(name)
       : files.includes(name))
   ) {
     throw new Error("Archivo inesperado en dist: " + name);
@@ -74,7 +68,9 @@ for (const item of existing) {
 }
 const cfToken = process.env.CF_WEB_ANALYTICS_TOKEN?.trim() ?? "";
 if (cfToken && !/^[a-f0-9]{32}$/.test(cfToken)) {
-  throw new Error("CF_WEB_ANALYTICS_TOKEN no tiene 32 caracteres hexadecimales");
+  throw new Error(
+    "CF_WEB_ANALYTICS_TOKEN no tiene 32 caracteres hexadecimales",
+  );
 }
 const analyticsTags = [
   '    <script defer src="/assets/metrics.js"></script>',
@@ -86,40 +82,33 @@ const analyticsTags = [
   .join("\n");
 const injectAnalytics = (html) =>
   html.replace("</body>", analyticsTags + "\n  </body>");
-const publicHtml = new Set([
-  "index.html",
-  "cv/index.html",
-  ...services.map((s) => s.slug + "/index.html"),
-]);
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sergio Rodríguez Martínez",
+  url: origin + "/",
+  sameAs: [
+    "https://github.com/seryio2004",
+    "https://continuousdisintegration.com/",
+  ],
+};
 for (const file of files) {
-  await mkdir(dirname("dist/" + file), { recursive: true });
+  const output = "dist/" + file;
+  await mkdir(dirname(output), { recursive: true });
   if (generated.has(file)) {
-    const content = generated.get(file);
-    await writeFile(
-      "dist/" + file,
-      publicHtml.has(file) ? injectAnalytics(content) : content,
-    );
-  } else if (file === "index.html") {
-    const home = await readFile(file, "utf8");
-    for (const service of services)
-      if (!home.includes('href="/' + service.slug + '/"'))
-        throw Error("Falta enlace a " + service.slug);
-    await writeFile(
-      "dist/" + file,
-      injectAnalytics(home.replace("</head>", schema() + "\n  </head>")),
-    );
-  } else if (file === "cv/index.html") {
-    const cv = await readFile(file, "utf8");
-    await writeFile("dist/" + file, injectAnalytics(cv));
-  } else await copyFile(file, "dist/" + file);
+    await writeFile(output, generated.get(file));
+  } else if (file === "index.html" || file === "cv/index.html") {
+    let html = await readFile(file, "utf8");
+    if (file === "index.html") {
+      html = html.replace(
+        "</head>",
+        `  <script type="application/ld+json">${JSON.stringify(person)}</script>\n  </head>`,
+      );
+    }
+    await writeFile(output, injectAnalytics(html));
+  } else await copyFile(file, output);
 }
-for (const file of [
-  "index.html",
-  "cv/index.html",
-  "agenda/index.html",
-  "404.html",
-  ...services.map((s) => s.slug + "/index.html"),
-]) {
+for (const file of files.filter((name) => name.endsWith(".html"))) {
   const html = await readFile("dist/" + file, "utf8");
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const target = new URL(
