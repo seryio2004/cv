@@ -1,5 +1,6 @@
 import { days, quarter } from "./schedule.mjs";
 import { createMetricsHandler } from "./metrics.mjs";
+import { serveVideo } from "./range.mjs";
 export { Metrics } from "./metrics-store.mjs";
 
 const handleMetrics = createMetricsHandler();
@@ -22,6 +23,8 @@ async function hash(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (/^\/assets\/trailers\/[^/]+\.mp4$/.test(url.pathname))
+      return serveVideo(request, env.ASSETS);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (url.pathname === "/api/v" || url.pathname === "/api/s") {
       return handleMetrics(request, env);

@@ -12,7 +12,7 @@ Portfolio en español con recursos estáticos y una API de citas en Cloudflare W
 - `cv/index.html` es el CV imprimible. Para actualizar `cv/sergio-rodriguez.pdf`, imprime en A4 al 100 % sin encabezados ni pies de página.
 - `portfolio.css` usa Geist y Geist Mono alojadas localmente bajo la licencia de `assets/OFL.txt`. El render del sampler usa la base y la tapa STL publicadas en Continuous Disintegration. Las capturas son de Bassdojo y SynthDojo.
 
-Los tráileres de `assets/trailers/` se cargan al pulsar el botón del proyecto. Usa el mismo identificador en `data-video`, el nombre del MP4 y la lista de archivos de `build.mjs`. Incluye `video` en los temas del proyecto para que aparezca en el filtro de tráileres.
+Los tráileres de `assets/trailers/` se cargan al pulsar el botón del proyecto. Usa el mismo identificador en `data-video`, el nombre del MP4 y la lista de archivos de `build.mjs`. Incluye `video` en los temas del proyecto para que aparezca en el filtro de tráileres. `worker/range.mjs` sirve los vídeos por partes (206), algo que Safari necesita para reproducirlos.
 
 ## Agenda
 
