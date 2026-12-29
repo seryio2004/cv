@@ -8,7 +8,7 @@
       name="description"
       content="Portfolio de Sergio Rodríguez Martínez, desarrollador en Ourense. Instrumentos electrónicos, software de audio, impresión 3D y herramientas para Linux."
     />
-    <meta name="theme-color" content="#131414" />
+    <meta name="theme-color" content="#f7f1e3" />
     <link rel="canonical" href="https://srm.continuousdisintegration.com/" />
     <meta property="og:title" content="Sergio Rodríguez Martínez · Portfolio" />
     <meta
@@ -29,8 +29,8 @@
       content="Símbolo de SRM Labs en ámbar sobre fondo oscuro"
     />
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="knot.js" defer></script>
+    <link rel="stylesheet" href="portfolio.css" />
+    <script src="assets/ascii.js" defer></script>
     <script src="assets/portfolio.js" type="module"></script>
   </head>
   <body id="inicio">
@@ -53,74 +53,51 @@
           stroke="none"
         />
         <path
-          stroke="#131414"
+          stroke="var(--chestnut)"
           stroke-width="3"
           d="M6.5 10v9M11.5 10v9m0-5q.7-3.1 3.7-3.1 2.8 0 2.8 3.1v5"
         />
-        <circle cx="6.5" cy="6.4" r="1.7" stroke="none" fill="#131414" />
+        <circle
+          cx="6.5"
+          cy="6.4"
+          r="1.7"
+          stroke="none"
+          fill="var(--chestnut)"
+        />
       </symbol>
     </svg>
     <header>
-      <a class="brand" href="#inicio"
-        ><img src="assets/mark.svg" alt="" width="38" height="38" />SRM</a
-      >
+      <a href="#inicio">Sergio Rodríguez</a>
       <nav aria-label="Principal">
         <a href="#proyectos">Proyectos</a>
         <a href="#perfil">Sobre mí</a>
-        <a href="https://continuousdisintegration.com/">Blog ↗</a>
-        <a href="#contacto">Contacto</a>
+        <a href="https://continuousdisintegration.com/">Blog</a>
+        <a href="cv/index.html">CV</a>
       </nav>
+      <div>
+        <a href="https://github.com/seryio2004">GitHub</a
+        ><a href="#contacto">Contacto</a>
+      </div>
     </header>
     <main>
       <div class="hero">
-        <div class="intro">
-          <div class="eyebrow">Desarrollador · Ourense, Galicia</div>
-          <h1>Sergio<br />Rodríguez<span>.</span></h1>
-          <p>
-            Toco el bajo, programo y diseño piezas en 3D. A veces lo junto todo
-            y acabo construyendo un sampler en casa.
-          </p>
-          <div class="actions">
-            <a class="primary" href="#proyectos"
-              >Ver proyectos <span aria-hidden="true">↓</span></a
-            >
-            <a href="https://github.com/seryio2004"
-              ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
-            >
-            <a href="cv/index.html">CV ↗</a>
-          </div>
+        <p>
+          Software y hardware <span aria-hidden="true"></span> Ourense, Galicia
+        </p>
+        <h1>Sergio<br />Rodríguez</h1>
+        <div class="actions">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#perfil">Sobre mí</a>
         </div>
-        <figure>
-          <canvas
-            width="1056"
-            height="900"
-            aria-label="Nudo de trébol en ASCII 3D"
-          ></canvas>
-          <noscript
-            ><style>
-              canvas {
-                display: none;
-              }</style
-            ><img src="assets/nudo.webp" alt="Nudo de trébol en ASCII 3D"
-          /></noscript>
-          <button id="motion" hidden aria-label="Pausar animación">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              aria-hidden="true"
-            >
-              <path />
-            </svg>
-          </button>
-        </figure>
+        <button id="watch" hidden>Ver tráileres</button>
+        <div class="side" aria-hidden="true">
+          SRM · 42°20′ N 7°52′ O · C / Python / TypeScript / Web Audio / PyTorch
+          / Arduino
+        </div>
       </div>
       <section id="proyectos">
         <div class="heading">
-          <h2>Proyectos</h2>
+          <h2>Proyectos <sup>15</sup></h2>
           <div
             class="filters"
             role="group"
@@ -136,12 +113,45 @@
             <button aria-pressed="false" data-filter="sistemas">
               Sistemas
             </button>
+            <button aria-pressed="false" data-filter="video">Tráileres</button>
           </div>
         </div>
+        <article class="network" data-tags="audio video">
+          <div>
+            <b class="progress">En desarrollo</b>
+            <h3>BassNet <span>TR-20</span></h3>
+            <p>
+              Estoy entrenando una red neuronal para transcribir líneas de bajo
+              en Bassdojo. Cada 10 milisegundos estima qué nota suena y si acaba
+              de empezar.
+            </p>
+            <small>Python · PyTorch · WebAssembly</small>
+          </div>
+          <button
+            class="film"
+            data-video="bassnet"
+            aria-label="Ver tráiler de BassNet TR-20"
+          >
+            <img
+              src="assets/trailers/bassnet.webp"
+              width="960"
+              height="540"
+              alt=""
+            />
+            <span>Ver tráiler de BassNet · 02:23</span>
+          </button>
+        </article>
+        <button id="mode" hidden aria-pressed="false">Ver imágenes</button>
         <div class="features">
-          <article data-tags="hardware web">
+          <article data-tags="hardware web video">
             <a href="https://gantry.continuousdisintegration.com/">
               <div class="cover gantry">
+                <canvas
+                  width="960"
+                  height="540"
+                  data-model="frame"
+                  aria-hidden="true"
+                ></canvas>
                 <img
                   src="assets/gantry.png"
                   alt="Simulación de una escuadra de PLA deformada bajo carga"
@@ -154,10 +164,35 @@
               capa dónde imprimiría en el aire.
             </p>
             <small>OpenSCAD · CalculiX · G-code</small>
+            <div class="more">
+              <button
+                class="play"
+                data-video="gantry"
+                aria-label="Ver tráiler de Gantry"
+              >
+                Ver tráiler</button
+              ><a
+                class="play"
+                href="https://gantry.continuousdisintegration.com/"
+                aria-label="Web de Gantry"
+                >Web</a
+              ><a
+                class="play"
+                href="https://github.com/seryio2004/gantry"
+                aria-label="GitHub de Gantry"
+                >GitHub</a
+              >
+            </div>
           </article>
-          <article data-tags="audio web">
+          <article data-tags="audio web video">
             <a href="https://bassdojo.app/">
               <div class="cover bass">
+                <canvas
+                  width="960"
+                  height="540"
+                  data-model="bajo"
+                  aria-hidden="true"
+                ></canvas>
                 <img
                   src="assets/mastil.webp"
                   alt="Mástil de bajo interactivo"
@@ -173,12 +208,68 @@
               escribe la tablatura y expórtala a MusicXML.
             </p>
             <small>React Native · Expo · TypeScript</small>
+            <div class="more">
+              <button
+                class="play"
+                data-video="bassdojo"
+                aria-label="Ver tráiler de Bassdojo"
+              >
+                Ver tráiler</button
+              ><a
+                class="play"
+                href="https://bassdojo.app/"
+                aria-label="Web de Bassdojo"
+                >Web</a
+              >
+            </div>
           </article>
-          <article data-tags="audio hardware">
+          <article data-tags="audio web video">
+            <a href="https://synthdojo.com/">
+              <div class="cover synth">
+                <canvas
+                  width="960"
+                  height="540"
+                  data-model="sinte"
+                  aria-hidden="true"
+                ></canvas>
+                <img
+                  src="assets/synthdojo.webp"
+                  alt="Sintetizador interactivo de SynthDojo"
+                />
+              </div>
+              <h3>SynthDojo</h3></a
+            >
+            <p>
+              Entrena el oído recreando sonidos con un sintetizador. Compara tu
+              versión con la original y descubre qué te falta por ajustar.
+            </p>
+            <small>React · TypeScript · Web Audio</small>
+            <div class="more">
+              <button
+                class="play"
+                data-video="synthdojo"
+                aria-label="Ver tráiler de SynthDojo"
+              >
+                Ver tráiler</button
+              ><a
+                class="play"
+                href="https://synthdojo.com/"
+                aria-label="Web de SynthDojo"
+                >Web</a
+              >
+            </div>
+          </article>
+          <article data-tags="audio hardware video">
             <a
               href="https://continuousdisintegration.com/posts/sampler-raspberry-pi/"
             >
               <div class="cover">
+                <canvas
+                  width="960"
+                  height="540"
+                  data-model="sampler"
+                  aria-hidden="true"
+                ></canvas>
                 <img
                   src="assets/sampler-3d.webp"
                   alt="Render 3D del sampler con nueve teclas, pantalla LCD y secuenciador LED"
@@ -191,31 +282,30 @@
               e imprimí la carcasa en 3D.
             </p>
             <small>C · Raspberry Pi · Arduino</small>
+            <div class="more">
+              <button
+                class="play"
+                data-video="sampler"
+                aria-label="Ver tráiler de Sampler DIY"
+              >
+                Ver tráiler</button
+              ><a
+                class="play"
+                href="https://github.com/seryio2004/sampler"
+                aria-label="GitHub de Sampler DIY"
+                >GitHub</a
+              ><a
+                class="play"
+                href="https://continuousdisintegration.com/posts/sampler-raspberry-pi/"
+                aria-label="Artículo sobre Sampler DIY"
+                >Artículo</a
+              >
+            </div>
           </article>
         </div>
         <div class="work">
-          <a data-tags="audio web" href="https://synthdojo.com/">
+          <div class="row" data-tags="web">
             <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
-              <rect class="shade" x="12" y="13" width="96" height="62" rx="6" />
-              <path
-                d="M12 46h96M26 46v29m14-29v29m14-29v29m14-29v29m14-29v29m14-29v29"
-              />
-              <path fill="none" d="M21 30q6-19 12 0t12 0t12 0" />
-              <circle cx="75" cy="30" r="6" />
-              <circle class="solid" cx="93" cy="30" r="6" />
-            </svg>
-            <div>
-              <h3>SynthDojo</h3>
-              <small>React · TypeScript · Web Audio</small>
-            </div>
-            <p>
-              Entrena el oído recreando sonidos con un sintetizador. Compara tu
-              versión con la original y descubre qué parámetros te faltan por
-              ajustar.
-            </p></a
-          >
-          <a data-tags="web" href="https://github.com/seryio2004/SlalomTrainer"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <g transform="translate(22 17) skewY(-9)">
                 <rect x="5" y="6" width="72" height="55" rx="6" class="shade" />
                 <rect width="72" height="55" rx="6" />
@@ -236,17 +326,29 @@
               </g>
             </svg>
             <div>
-              <h3>TeiTraining</h3>
+              <h3>
+                <a href="https://github.com/seryio2004/SlalomTrainer"
+                  >TeiTraining</a
+                >
+              </h3>
               <small>FastAPI · React · PostgreSQL</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://github.com/seryio2004/SlalomTrainer"
+                  aria-label="GitHub de TeiTraining"
+                  >GitHub</a
+                >
+              </div>
             </div>
             <p>
               Organiza las sesiones de un club por grupos y deportistas. Si
               cambia la convocatoria, pide confirmación antes de asignar el
               entrenamiento.
-            </p></a
-          >
-          <a data-tags="web" href="https://github.com/seryio2004/trimcart"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+            </p>
+          </div>
+          <div class="row" data-tags="web video">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <path class="muted" d="M14 37h15m-21 9h17m-11 9h13" />
               <g class="slide">
                 <path d="M24 13H34L46 58H94L105 25H38" class="shade" />
@@ -269,18 +371,39 @@
               </g>
             </svg>
             <div>
-              <h3>TrimCart</h3>
+              <h3>
+                <a href="https://trimcart.continuousdisintegration.com/"
+                  >TrimCart</a
+                >
+              </h3>
               <small>TypeScript · Chrome MV3 · MCP</small>
+              <div class="more">
+                <button
+                  class="play"
+                  data-video="trimcart"
+                  aria-label="Ver tráiler de TrimCart"
+                >
+                  Ver tráiler</button
+                ><a
+                  class="play"
+                  href="https://trimcart.continuousdisintegration.com/"
+                  aria-label="Web de TrimCart"
+                  >Web</a
+                ><a
+                  class="play"
+                  href="https://github.com/seryio2004/trimcart"
+                  aria-label="GitHub de TrimCart"
+                  >GitHub</a
+                >
+              </div>
             </div>
             <p>
               Compara combinaciones de vendedores en AliExpress para encontrar
               la cesta más barata, con portes, lotes y variantes incluidos.
-            </p></a
-          >
-          <a
-            data-tags="sistemas"
-            href="https://continuousdisintegration.com/posts/servidor-domestico-t3code-kanvas-tailscale/"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+            </p>
+          </div>
+          <div class="row" data-tags="sistemas">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <g transform="translate(0 28)">
                 <g class="">
                   <path d="M21 25 61 8 101 25V36L61 53 21 36Z" class="shade" />
@@ -319,16 +442,34 @@
               </g>
             </svg>
             <div>
-              <h3>Servidor doméstico</h3>
+              <h3>
+                <a
+                  href="https://continuousdisintegration.com/posts/servidor-domestico-t3code-kanvas-tailscale/"
+                  >Servidor doméstico</a
+                >
+              </h3>
               <small>Ubuntu · Docker · Tailscale</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://continuousdisintegration.com/posts/servidor-domestico-t3code-kanvas-tailscale/"
+                  aria-label="Artículo sobre Servidor doméstico"
+                  >Artículo</a
+                ><a
+                  class="play"
+                  href="https://continuousdisintegration.com/posts/servidor-personal-nextcloud-tailscale/"
+                  aria-label="Artículo sobre Nextcloud"
+                  >Artículo sobre Nextcloud</a
+                >
+              </div>
             </div>
             <p>
               Mi entorno de desarrollo remoto. Accedo por Tailscale y sigo el
               consumo de los contenedores con Prometheus y Grafana.
-            </p></a
-          >
-          <a data-tags="web" href="https://elpejae.com/"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+            </p>
+          </div>
+          <div class="row" data-tags="web">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <g transform="rotate(-23 60 73)">
                 <g class="fan-left">
                   <rect
@@ -360,18 +501,29 @@
               <path d="M46 19v4m28 38v4" />
             </svg>
             <div>
-              <h3>El Peaje</h3>
+              <h3><a href="https://elpejae.com/">El Peaje</a></h3>
               <small>Next.js · TypeScript · Cloudflare</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://elpejae.com/"
+                  aria-label="Web de El Peaje"
+                  >Web</a
+                ><a
+                  class="play"
+                  href="https://github.com/seryio2004/peaje"
+                  aria-label="GitHub de El Peaje"
+                  >GitHub</a
+                >
+              </div>
             </div>
             <p>
               Juegos de cartas para el navegador. Una vez cargados, puedes
               seguir jugando sin conexión.
-            </p></a
-          >
-          <a
-            data-tags="audio web"
-            href="https://seryio2004.github.io/grooveTrain/"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+            </p>
+          </div>
+          <div class="row" data-tags="audio web">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <path d="M19 66h82M30 66 49 14h22l19 52Z" class="shade" />
               <path d="M60 23v34m-5-27h10m-10 9h10m-10 9h10" class="muted" />
               <g class="swing">
@@ -381,18 +533,33 @@
               <circle cx="60" cy="60" r="4" class="solid" />
             </svg>
             <div>
-              <h3>GrooveTrain</h3>
+              <h3>
+                <a href="https://seryio2004.github.io/grooveTrain/"
+                  >GrooveTrain</a
+                >
+              </h3>
               <small>JavaScript · AudioWorklet</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://seryio2004.github.io/grooveTrain/"
+                  aria-label="Web de GrooveTrain"
+                  >Web</a
+                ><a
+                  class="play"
+                  href="https://github.com/seryio2004/grooveTrain"
+                  aria-label="GitHub de GrooveTrain"
+                  >GitHub</a
+                >
+              </div>
             </div>
             <p>
               Toca al ritmo del metrónomo. El micrófono detecta cada nota y te
               enseña cuánto te adelantas o te retrasas.
-            </p></a
-          >
-          <a
-            data-tags="sistemas"
-            href="https://github.com/seryio2004/tv-reomote"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+            </p>
+          </div>
+          <div class="row" data-tags="sistemas">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <rect x="14" y="15" width="81" height="49" rx="5" class="shade" />
               <path d="M55 64v8m-14 0h28" />
               <path d="m47 30 16 10-16 10Z" class="solid" />
@@ -403,19 +570,34 @@
               </g>
             </svg>
             <div>
-              <h3>Mando para Linux</h3>
+              <h3>
+                <a href="https://github.com/seryio2004/tv-reomote"
+                  >Mando para Linux</a
+                >
+              </h3>
               <small>FastAPI · Docker · Linux</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://github.com/seryio2004/tv-reomote"
+                  aria-label="GitHub de Mando para Linux"
+                  >GitHub</a
+                ><a
+                  class="play"
+                  href="https://continuousdisintegration.com/posts/linux-tv-remote/"
+                  aria-label="Artículo sobre Mando para Linux"
+                  >Artículo</a
+                >
+              </div>
             </div>
             <p>
               Convierto el móvil en un mando para mi PC con Ubuntu. Puedo mover
               el ratón, escribir y cambiar de pestaña desde el sofá.
-            </p></a
-          >
-          <a
-            data-tags="sistemas"
-            href="https://github.com/seryio2004/port-manager"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
-              <path d="M60 30v13H24v13m36-13h36v13M60 43v13" />
+            </p>
+          </div>
+          <div class="row" data-tags="sistemas">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+              <path fill="none" d="M60 30v13H24v13m36-13h36v13M60 43v13" />
               <rect x="44" y="10" width="32" height="20" rx="4" class="shade" />
               <path d="M52 20h8m7 0h1" stroke-width="3" />
               <rect x="12" y="56" width="24" height="16" rx="3" />
@@ -426,18 +608,33 @@
               <path class="blink" d="M92 64h8" stroke-width="3" />
             </svg>
             <div>
-              <h3>Port Manager</h3>
+              <h3>
+                <a href="https://github.com/seryio2004/port-manager"
+                  >Port Manager</a
+                >
+              </h3>
               <small>Python · FastAPI · Docker</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://github.com/seryio2004/port-manager"
+                  aria-label="GitHub de Port Manager"
+                  >GitHub</a
+                ><a
+                  class="play"
+                  href="https://continuousdisintegration.com/posts/servidor-domestico-t3code-kanvas-tailscale/"
+                  aria-label="Artículo sobre mi servidor"
+                  >Artículo sobre mi servidor</a
+                >
+              </div>
             </div>
             <p>
               Un mapa de los puertos TCP y UDP de mi servidor Linux y de los
               contenedores de Docker que los usan.
-            </p></a
-          >
-          <a
-            data-tags="audio"
-            href="https://github.com/seryio2004/volumeleveler"
-            ><svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+            </p>
+          </div>
+          <div class="row" data-tags="audio">
+            <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <path
                 class="muted"
                 stroke-dasharray="3 5"
@@ -517,58 +714,124 @@
               />
             </svg>
             <div>
-              <h3>Dynamic Audio</h3>
+              <h3>
+                <a href="https://github.com/seryio2004/volumeleveler"
+                  >Dynamic Audio</a
+                >
+              </h3>
               <small>Web Audio · Chrome MV3</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://github.com/seryio2004/volumeleveler"
+                  aria-label="GitHub de Dynamic Audio"
+                  >GitHub</a
+                >
+              </div>
             </div>
             <p>
               Una extensión de Chrome que comprime el audio de una pestaña para
               suavizar los saltos de volumen.
-            </p></a
-          >
-          <a data-tags="web" href="https://github.com/seryio2004/studar">
+            </p>
+          </div>
+          <div class="row" data-tags="web">
             <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
               <rect x="28" y="8" width="66" height="72" rx="6" class="shade" />
               <path d="M39 8v72M22 22h12M22 44h12M22 66h12M51 28h31M51 40h22" />
               <path d="m52 58 7 6 14-14" stroke-width="4" />
             </svg>
             <div>
-              <h3>StudyTracker</h3>
+              <h3>
+                <a href="https://github.com/seryio2004/studar">StudyTracker</a>
+              </h3>
               <small>JavaScript · HTML · CSS</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://github.com/seryio2004/studar"
+                  aria-label="GitHub de StudyTracker"
+                  >GitHub</a
+                >
+              </div>
             </div>
             <p>
               Un cuaderno para organizar entregas, exámenes y horas de estudio
               por asignatura. Los datos se guardan en el navegador.
-            </p></a
-          >
-          <a
-            data-tags="sistemas web"
-            href="https://continuousdisintegration.com/posts/analitica-sin-cookies-cloudflare-workers/"
-          >
+            </p>
+          </div>
+          <div class="row" data-tags="sistemas web">
             <svg class="sketch" aria-hidden="true" viewBox="0 0 120 88">
+              <path fill="none" d="M16 12v62h90" />
               <path
                 class="shade"
-                d="M16 12v62h90M26 65V47h12v18zm26 0V37h12v28zm26 0V24h12v41z"
+                d="M26 65V47h12v18zm26 0V37h12v28zm26 0V24h12v41z"
               />
               <path d="m24 36 24-15 13 3 28-16" fill="none" />
             </svg>
             <div>
-              <h3>Analítica sin cookies</h3>
+              <h3>
+                <a
+                  href="https://continuousdisintegration.com/posts/analitica-sin-cookies-cloudflare-workers/"
+                  >Analítica sin cookies</a
+                >
+              </h3>
               <small>Cloudflare Workers · SQLite</small>
+              <div class="more">
+                <a
+                  class="play"
+                  href="https://github.com/seryio2004/blog/tree/main/worker"
+                  aria-label="GitHub de Analítica sin cookies"
+                  >GitHub</a
+                ><a
+                  class="play"
+                  href="https://continuousdisintegration.com/posts/analitica-sin-cookies-cloudflare-workers/"
+                  aria-label="Artículo sobre Analítica sin cookies"
+                  >Artículo</a
+                >
+              </div>
             </div>
             <p>
               El sistema que uso para saber qué se lee en mi blog. Un Worker
               recoge las visitas y un Durable Object agrega las métricas.
-            </p></a
-          >
+            </p>
+          </div>
         </div>
       </section>
       <section id="perfil" class="split">
-        <h2>Sobre mí</h2>
+        <div>
+          <h2>Sobre mí</h2>
+          <figure>
+            <div class="viewport">
+              <canvas
+                width="1296"
+                height="900"
+                aria-label="Bajo eléctrico en ASCII 3D"
+              ></canvas>
+              <noscript
+                ><style>
+                  canvas {
+                    display: none;
+                  }</style
+                ><img src="assets/sampler-3d.webp" alt="Render 3D del sampler"
+              /></noscript>
+            </div>
+            <figcaption hidden>
+              <button id="prev-model" aria-label="Anterior modelo">
+                Anterior
+              </button>
+              <output id="model-name">bajo</output>
+              <button id="next-model" aria-label="Siguiente modelo">
+                Siguiente
+              </button>
+              <button id="motion" aria-label="Pausar animación">Pausar</button>
+            </figcaption>
+          </figure>
+        </div>
         <div>
           <p>
-            Soy Sergio Rodríguez Martínez. Estudio Ingeniería Informática en la
-            Universidad de Vigo, en el campus de Ourense. En mis prácticas de
-            DevOps en
+            Soy Sergio Rodríguez Martínez. Toco el bajo, programo y diseño
+            piezas en 3D. Estudio Ingeniería Informática en la Universidad de
+            Vigo, en el campus de Ourense. En mis prácticas de DevOps en
             <strong>Kreios Space</strong> automaticé compilaciones y pruebas con
             Forgejo Actions y Docker. También desarrollé herramientas en Python
             para consultar informes de análisis de código.
@@ -596,7 +859,7 @@
             escríbeme.
           </p>
           <address>
-            <a href="mailto:srm.labs@proton.me">srm.labs@proton.me ↗</a>
+            <a href="mailto:srm.labs@proton.me">srm.labs@proton.me</a>
           </address>
           <div class="links">
             <a
@@ -609,5 +872,20 @@
         </div>
       </section>
     </main>
+    <dialog aria-labelledby="film-title">
+      <div class="moviebar">
+        <strong id="film-title"></strong
+        ><button aria-label="Cerrar tráiler" autofocus>Cerrar</button>
+      </div>
+      <video controls playsinline preload="none"></video>
+      <div class="transport">
+        <button id="back" aria-label="Anterior tráiler">Anterior</button
+        ><a id="open-film">Abrir vídeo</a
+        ><button id="forward" aria-label="Siguiente tráiler">Siguiente</button>
+      </div>
+    </dialog>
+    <footer>
+      <span>Sergio Rodríguez Martínez</span><a href="#inicio">Volver arriba</a>
+    </footer>
   </body>
 </html>

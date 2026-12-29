@@ -15,7 +15,13 @@ const files = [
   "index.html",
   "404.html",
   "style.css",
-  "knot.js",
+  "assets/ascii.js",
+  "portfolio.css",
+  "assets/sky.webp",
+  "assets/trailers/bassnet.webp",
+  ...["bassnet", "gantry", "bassdojo", "sampler", "synthdojo", "trimcart"].map(
+    (name) => "assets/trailers/" + name + ".mp4",
+  ),
   "robots.txt",
   "assets/portfolio.js",
   "assets/gantry.png",
@@ -35,7 +41,7 @@ const files = [
   "assets/geist-mono-latin.woff2",
   "assets/mark.svg",
   "assets/mastil.webp",
-  "assets/nudo.webp",
+  "assets/synthdojo.webp",
   "assets/sampler-3d.webp",
   "assets/srm-labs.png",
 ];
@@ -60,7 +66,7 @@ for (const item of existing) {
   if (
     item.isSymbolicLink() ||
     !(item.isDirectory()
-      ? ["assets", "cv", "agenda", "reserva"].includes(name)
+      ? ["assets", "assets/trailers", "cv", "agenda", "reserva"].includes(name)
       : files.includes(name))
   ) {
     throw new Error("Archivo inesperado en dist: " + name);

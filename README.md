@@ -8,9 +8,11 @@ Portfolio en español con recursos estáticos y una API de citas en Cloudflare W
 - La captura de Gantry procede de [su repositorio](https://github.com/seryio2004/gantry/blob/main/docs/load.png).
 - La agenda sigue disponible en `/reserva/`, fuera del sitemap. Los enlaces antiguos de cancelación se redirigen allí.
 - `assets/booking.js` consulta la disponibilidad y confirma o cancela llamadas. El enlace de cancelación es privado. La web no envía correos ni mensajes de confirmación.
-- `knot.js` dibuja el nudo ASCII en 3D. La animación se puede pausar y respeta la preferencia de movimiento reducido. Sin JavaScript se muestra `assets/nudo.webp`.
+- `assets/ascii.js` dibuja los modelos ASCII en 3D. Arrastra para girar el modelo de «Sobre mí» y usa «Anterior» y «Siguiente» para cambiarlo. La animación se puede pausar y respeta la preferencia de movimiento reducido. Sin JavaScript se muestra `assets/sampler-3d.webp`.
 - `cv/index.html` es el CV imprimible. Para actualizar `cv/sergio-rodriguez.pdf`, imprime en A4 al 100 % sin encabezados ni pies de página.
-- `style.css` usa Geist y Geist Mono alojadas localmente bajo la licencia de `assets/OFL.txt`. El render del sampler usa la base y la tapa STL publicadas en Continuous Disintegration. Las capturas son de Bassdojo.
+- `portfolio.css` usa Geist y Geist Mono alojadas localmente bajo la licencia de `assets/OFL.txt`. El render del sampler usa la base y la tapa STL publicadas en Continuous Disintegration. Las capturas son de Bassdojo y SynthDojo.
+
+Los tráileres de `assets/trailers/` se cargan al pulsar el botón del proyecto. Usa el mismo identificador en `data-video`, el nombre del MP4 y la lista de archivos de `build.mjs`. Incluye `video` en los temas del proyecto para que aparezca en el filtro de tráileres.
 
 ## Agenda
 

@@ -800,15 +800,8 @@ article h3 {
 .features small {
   font-size: 12px;
 }
-article h3::after,
-.work a::after {
-  content: "↗";
-  color: var(--gold);
-  font-size: 21px;
-  font-weight: 400;
-}
 .work a {
-  grid-template-columns: 10% 27% 1fr auto;
+  grid-template-columns: 10% 27% 1fr;
 }
 .work a:hover p {
   color: var(--text);

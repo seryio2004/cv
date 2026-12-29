@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 const origin = "https://srm.continuousdisintegration.com";
 
 const read = (file) =>
@@ -35,7 +35,24 @@ test("El sitemap incluye solo las páginas públicas y todas son navegables", as
     const tags = [...html.matchAll(/data-tags="([^"]+)"/g)].map((m) =>
       m[1].split(" "),
     );
-    assert.ok(tags.length >= 14);
+    assert.ok(tags.length >= 15);
+    assert.ok(html.includes("BassNet"));
+    assert.equal(Number(html.match(/<sup>(\d+)<\/sup>/)[1]), tags.length);
+    const videos = [...html.matchAll(/data-video="([a-z0-9-]+)"/g)].map(
+      (m) => m[1],
+    );
+    assert.equal(
+      videos.length,
+      tags.filter((group) => group.includes("video")).length,
+    );
+    assert.ok(videos.length >= 6);
+    assert.equal(videos[0], "bassnet");
+    for (const id of videos) {
+      const file = await stat(
+        new URL("./dist/assets/trailers/" + id + ".mp4", import.meta.url),
+      );
+      assert.ok(file.size > 0 && file.size < 25 * 1024 * 1024, id);
+    }
     for (const [, filter] of html.matchAll(/data-filter="([^"]+)"/g)) {
       assert.ok(
         tags.some((group) => group.includes(filter)),
