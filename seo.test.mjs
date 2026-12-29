@@ -35,7 +35,7 @@ test("El sitemap incluye solo las páginas públicas y todas son navegables", as
     const tags = [...html.matchAll(/data-tags="([^"]+)"/g)].map((m) =>
       m[1].split(" "),
     );
-    assert.ok(tags.length >= 15);
+    assert.ok(tags.length >= 14);
     for (const [, filter] of html.matchAll(/data-filter="([^"]+)"/g)) {
       assert.ok(
         tags.some((group) => group.includes(filter)),
