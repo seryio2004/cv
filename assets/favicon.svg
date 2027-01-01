@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+<title id="t">Monte Tetón · Ciervo de Portaxes</title>
+<style>.s{display:none}@media (max-width:24px){.l{display:none}.s{display:inline}#g{filter:none}}</style>
+<defs>
+<clipPath id="c"><path d="M496.2 225.5Q504.9 256 500.6 287.7Q496.3 319.4 484.1 349Q471.8 378.6 450.9 402.9Q430 427.2 403 443.8Q375.9 460.3 346.2 469Q316.4 477.6 286.2 477.6Q256 477.6 226.8 474Q197.5 470.3 168.8 461.9Q140 453.5 112.9 438.4Q85.8 423.3 65.3 399.7Q44.8 376 35.1 346.4Q25.4 316.7 22 286.4Q18.6 256 20.6 225.3Q22.5 194.5 33.8 165.4Q45.1 136.3 65.5 112.5Q85.8 88.6 111.2 70.6Q136.5 52.6 165.3 40.7Q194.1 28.7 225.1 23.9Q256 19.1 286.5 25.7Q317 32.2 343.5 47.2Q369.9 62.2 390.7 82.8Q411.5 103.4 432.2 123.9Q452.8 144.4 470.1 169.7Q487.4 195 496.2 225.5Z"/></clipPath>
+<filter id="nube" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="15" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="4" seed="15"/><feDisplacementMap in="b" scale="150" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="tinta" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="2" seed="11"/><feColorMatrix values="1.5 0 0 0 -.25 1.5 0 0 0 -.25 1.5 0 0 0 -.25 0 0 0 0 1" result="g"/><feComposite in="d" in2="g" operator="arithmetic" k2="1" k3=".42" k4="-.21"/><feComposite in2="d" operator="in"/></filter>
+</defs>
+<g id="g" filter="url(#tinta)"><g clip-path="url(#c)">
+<path fill="#2b6a82" d="M0 0h512v512H0z"/>
+<g filter="url(#nube)">
+<path fill="#1f5163" d="M140 50h250v220H140z"/>
+<path fill="#5d9ab0" d="M325 15h205v135H325z"/>
+<path fill="#66793d" d="M-40 125l195-125 70 90-55 190 60 245H-40z"/>
+<path fill="#6d4027" d="M-40 295l125-20 90 115 130 50v120H-40z"/>
+<path fill="#c07a42" d="M-40 395l115 10 90 130H-40zM-20 55l95-55 30 50-75 90z"/>
+<path fill="#66793d" d="M355 325l195-90v305H295z"/>
+<path fill="#d9a35f" d="M435 325l105-60v135z"/>
+</g>
+<g class="l"><g fill="none" stroke="#f7f1e3" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Cuerpo horizontal con lomo orgánico -->
+    <path d="M138 308Q218 286 304 294Q322 296 334 274"/>
+    <!-- Cuello erguido y cabeza mirando a la derecha -->
+    <path d="M312 290Q336 246 350 202Q354 188 394 182"/>
+    <!-- Hocico y mandíbula -->
+    <path d="M348 206Q372 204 390 198"/>
+    <!-- Cornamenta ramificada (icónica en los petroglifos gallegos) -->
+    <path d="M348 192Q338 142 308 104"/>
+    <path d="M336 154Q304 144 278 124"/>
+    <path d="M324 128Q346 112 368 96"/>
+    <path d="M356 188Q374 146 396 116"/>
+    <path d="M372 154Q396 146 416 134"/>
+    <!-- Patas delanteras -->
+    <path d="M306 296Q312 346 322 396"/>
+    <path d="M286 296Q276 346 266 394"/>
+    <!-- Patas traseras -->
+    <path d="M168 304Q154 352 142 398"/>
+    <path d="M192 302Q198 350 204 396"/>
+    <!-- Cola corta -->
+    <path d="M138 308Q114 316 102 332"/>
+  
+<path d="M186.3 146.2Q189.4 152 187.6 158.7Q185.8 165.3 180.5 169.7Q175.2 174 168.6 174.7Q162 175.4 155.7 174.2Q149.4 173 144.2 168.9Q138.9 164.8 137.6 158.4Q136.3 152 137.5 145.5Q138.6 139 143.8 134.7Q148.9 130.3 155.5 128.5Q162 126.7 168.2 129.2Q174.3 131.6 178.8 136Q183.2 140.3 186.3 146.2Z" fill="#e6ad63" stroke="none"/>
+</g></g>
+<g class="s"><g fill="none" stroke="#f7f1e3" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+<path d="M134 312Q222 288 310 294"/>
+<path d="M306 294Q336 244 352 194Q374 188 400 184"/>
+<path d="M348 192Q332 138 298 102"/>
+<path d="M356 188Q378 142 404 110"/>
+<path d="M304 296L318 402 M164 306L144 402"/>
+<path d="M193.9 140.1Q197.4 148 195.1 156.7Q192.8 165.3 186 171.1Q179.2 176.9 170.6 178.2Q162 179.4 153.6 177.9Q145.2 176.3 138.7 170.5Q132.2 164.7 130.1 156.4Q127.9 148 129.9 139.5Q131.8 131 138.3 125Q144.7 119 153.4 116.8Q162 114.6 170.1 117.7Q178.2 120.8 184.3 126.5Q190.3 132.2 193.9 140.1Z" fill="#e6ad63" stroke="none"/>
+</g></g>
+</g></g>
+</svg>

@@ -39,6 +39,7 @@ const files = [
   "assets/audio.webp",
   "assets/geist-latin.woff2",
   "assets/geist-mono-latin.woff2",
+  "assets/favicon.svg",
   "assets/mark.svg",
   "assets/mastil.webp",
   "assets/synthdojo.webp",
